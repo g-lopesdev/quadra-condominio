@@ -1,0 +1,1230 @@
+/* Quadra do Condomínio — cores e medidas do "Guia de estilo" */
+:root {
+  --verde: #2e7d32;
+  --verde-escuro: #1b5e20;
+  --verde-claro: #e8f5e9;
+  --verde-borda: #a5d6a7;
+  --texto: #1f2421;
+  --texto-apoio: #5f6b63;
+  --cinza-reservado: #ecefed;
+  --borda: #d6dcd8;
+  --fundo: #f4f6f5;
+  --branco: #ffffff;
+  --vermelho: #c62828;
+  --vermelho-claro: #fdecea;
+  --raio: 8px;
+  --raio-cartao: 12px;
+  --sombra: 0 1px 2px rgba(16, 24, 20, 0.06), 0 4px 12px rgba(16, 24, 20, 0.06);
+
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--texto);
+  background: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+body.sem-rolagem {
+  overflow: hidden;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--verde-borda);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.icone {
+  flex-shrink: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1032px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.conteudo {
+  padding-top: 28px;
+  padding-bottom: 48px;
+}
+
+.texto-apoio {
+  color: var(--texto-apoio);
+  font-size: 15px;
+}
+
+.titulo-tela {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  background: var(--branco);
+  border-bottom: 1px solid var(--borda);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.cabecalho__interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.marca__logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--raio);
+  background: var(--verde);
+  color: var(--branco);
+}
+
+.menu {
+  display: flex;
+  gap: 4px;
+}
+
+.menu__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--raio);
+  color: var(--verde);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu__link:hover {
+  background: var(--fundo);
+}
+
+.menu__link[aria-current='page'] {
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+}
+
+/* ---------- Botões (altura mínima 44px) ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.botao:disabled {
+  background: var(--cinza-reservado);
+  border-color: var(--cinza-reservado);
+  color: #9aa39d;
+  cursor: not-allowed;
+}
+
+.botao--primario {
+  background: var(--verde);
+  color: var(--branco);
+}
+
+.botao--primario:hover:not(:disabled),
+.botao--primario:active:not(:disabled) {
+  background: var(--verde-escuro);
+}
+
+.botao--secundario {
+  background: var(--branco);
+  border-color: var(--borda);
+  color: var(--texto);
+}
+
+.botao--secundario:hover {
+  background: var(--fundo);
+}
+
+.botao--perigo {
+  background: var(--vermelho);
+  color: var(--branco);
+}
+
+.botao--perigo:hover:not(:disabled) {
+  background: #a51f1f;
+}
+
+.botao--perigo-contorno {
+  background: var(--branco);
+  border-color: #ef9a9a;
+  color: var(--vermelho);
+}
+
+.botao--perigo-contorno:hover {
+  background: var(--vermelho-claro);
+}
+
+.botao-icone {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--branco);
+  cursor: pointer;
+}
+
+.botao-icone:hover:not(:disabled) {
+  background: var(--fundo);
+}
+
+.botao-icone:disabled {
+  color: #b9c1bc;
+  cursor: not-allowed;
+}
+
+.botao-fechar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -8px -8px -8px 0;
+  border: 0;
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.botao-fechar:hover {
+  background: var(--fundo);
+}
+
+/* ---------- Cartões, badges e mensagens ---------- */
+.cartao {
+  background: var(--branco);
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra);
+  padding: 20px;
+}
+
+.cartao__titulo {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge--livre {
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+}
+
+.badge--reservado {
+  background: var(--cinza-reservado);
+  color: #3c4540;
+}
+
+.badge--reservado::before {
+  background: #8a948e;
+}
+
+.badge--encerrado {
+  border: 1px dashed #b9c1bc;
+  color: var(--texto-apoio);
+  font-weight: 500;
+}
+
+.badge--encerrado::before {
+  display: none;
+}
+
+.horario--reservado .badge--reservado {
+  background: var(--branco);
+}
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid;
+  border-radius: var(--raio);
+  font-weight: 600;
+}
+
+.aviso .icone {
+  margin-top: 2px;
+}
+
+.aviso--sucesso {
+  background: var(--verde-claro);
+  border-color: var(--verde-borda);
+  color: var(--verde-escuro);
+}
+
+.aviso--erro {
+  background: var(--vermelho-claro);
+  border-color: #f5c2c0;
+  color: var(--vermelho);
+}
+
+/* ---------- Tela 1: Agenda ---------- */
+.agenda {
+  display: grid;
+  grid-template-columns: 266px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.agenda__lateral {
+  display: grid;
+  gap: 16px;
+  position: sticky;
+  top: 92px;
+}
+
+.regras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.regras li {
+  display: flex;
+  gap: 10px;
+}
+
+.regras .icone {
+  color: var(--verde);
+  margin-top: 1px;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.agenda__principal {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.seletor-data {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  background: var(--branco);
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra);
+}
+
+.seletor-data__centro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.seletor-data__titulo {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.etiqueta-hoje {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--cinza-reservado);
+  color: var(--texto-apoio);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.seletor-data__calendario {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--raio);
+  color: var(--verde);
+  cursor: pointer;
+}
+
+.seletor-data__calendario:hover {
+  background: var(--verde-claro);
+}
+
+.seletor-data__calendario:focus-within {
+  outline: 3px solid var(--verde-borda);
+}
+
+/* O campo de data fica invisível por cima do ícone: o clique abre o calendário do aparelho. */
+.seletor-data__calendario input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.agenda__resumo {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 2px 0;
+  color: var(--texto-apoio);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.horarios {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  transition: opacity 0.15s;
+}
+
+.horarios--carregando {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.horario {
+  position: relative;
+  display: grid;
+  grid-template-columns: 138px auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 20px;
+  min-height: 48px;
+  padding: 4px 4px 4px 18px;
+  border: 1px solid;
+  border-radius: var(--raio);
+}
+
+.horario__faixa {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.horario__info {
+  color: var(--texto-apoio);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.horario--livre {
+  background: var(--branco);
+  border-color: var(--verde-borda);
+  cursor: pointer;
+}
+
+.horario--livre:hover {
+  background: #f7fbf7;
+}
+
+.horario--livre .horario__faixa {
+  color: var(--verde-escuro);
+}
+
+/* Toda a linha livre é clicável: o botão se estende por cima dela. */
+.horario__acao::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.horario--reservado {
+  background: var(--cinza-reservado);
+  border-color: #e1e5e3;
+}
+
+.horario--reservado .horario__faixa {
+  color: #3c4540;
+}
+
+.horario--reservado .horario__info {
+  color: #3c4540;
+}
+
+.horario--encerrado {
+  background: transparent;
+  border: 1px dashed var(--borda);
+  min-height: 46px;
+}
+
+.horario--encerrado .horario__faixa,
+.horario--encerrado .horario__info {
+  color: #9aa39d;
+  font-weight: 600;
+}
+
+.horario--encerrado .horario__info {
+  font-weight: 400;
+  grid-column: 2 / -1;
+}
+
+/* ---------- Modal (<dialog>) ---------- */
+.modal {
+  width: min(426px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio-cartao);
+  background: var(--branco);
+  color: var(--texto);
+  box-shadow: 0 16px 48px rgba(16, 24, 20, 0.22);
+}
+
+.modal::backdrop {
+  background: rgba(31, 36, 33, 0.45);
+}
+
+.modal[open] {
+  animation: surgir 0.16s ease-out;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.modal__caixa {
+  padding: 24px 22px 22px;
+}
+
+.modal__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.modal__titulo {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.modal__texto {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.modal__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.formulario {
+  display: grid;
+  gap: 16px;
+}
+
+.resumo {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: var(--raio);
+  background: var(--fundo);
+  font-size: 15px;
+}
+
+.resumo--verde {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: var(--verde-claro);
+}
+
+.resumo--verde div {
+  display: grid;
+}
+
+.resumo__rotulo {
+  color: var(--verde);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.campos-lado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.campo label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #b9c1bc;
+  border-radius: var(--raio);
+  background: var(--branco);
+  font-size: 16px; /* evita o zoom automático no iPhone */
+}
+
+.campo input::placeholder,
+.busca input::placeholder {
+  color: #8a948e;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px var(--verde-claro);
+}
+
+.campo [aria-invalid='true'] {
+  border-color: var(--vermelho);
+}
+
+.campo [aria-invalid='true']:focus {
+  border-color: var(--vermelho);
+  box-shadow: 0 0 0 3px var(--vermelho-claro);
+}
+
+.campo__erro {
+  color: var(--vermelho);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---------- Tela 2: Reservas ---------- */
+.pagina {
+  display: grid;
+  gap: 16px;
+}
+
+.pagina__topo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.busca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(346px, 100%);
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #b9c1bc;
+  border-radius: var(--raio);
+  background: var(--branco);
+  color: var(--texto-apoio);
+}
+
+.busca:focus-within {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px var(--verde-claro);
+}
+
+.busca input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  color: var(--texto);
+}
+
+.tabela {
+  background: var(--branco);
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.tabela__cabecalho,
+.reserva {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1.25fr 1.25fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+}
+
+.tabela__cabecalho {
+  min-height: 44px;
+  background: var(--fundo);
+  color: var(--texto-apoio);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.reserva {
+  min-height: 62px;
+  border-top: 1px solid #edf0ee;
+}
+
+.reserva__data {
+  font-weight: 700;
+}
+
+.reserva__apto {
+  color: var(--texto-apoio);
+}
+
+.reserva__acoes {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pilula-hora {
+  display: inline-block;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabela__vazia {
+  padding: 24px 20px;
+  border-top: 1px solid #edf0ee;
+  color: var(--texto-apoio);
+  text-align: center;
+}
+
+.vazio {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 44px 20px;
+  text-align: center;
+}
+
+.vazio__icone {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--verde-claro);
+  color: var(--verde);
+}
+
+.vazio__titulo {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+.vazio .botao {
+  margin-top: 8px;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 800px) {
+  .conteudo {
+    padding-top: 16px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .marca {
+    min-width: 0;
+    font-size: 15px;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .marca__logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .menu {
+    flex-shrink: 0;
+    gap: 2px;
+  }
+
+  .menu__link {
+    padding: 0 10px;
+    font-size: 15px;
+  }
+
+  .seletor-data__centro {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .seletor-data__calendario {
+    width: 32px;
+  }
+
+  .agenda {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* No celular a agenda vem primeiro; as regras ficam embaixo. */
+  .agenda__lateral {
+    order: 2;
+    position: static;
+  }
+
+  .seletor-data {
+    position: sticky;
+    top: 72px;
+    z-index: 5;
+  }
+
+  .seletor-data__titulo {
+    font-size: 16px;
+    line-height: 24px;
+    white-space: nowrap;
+  }
+
+  .etiqueta-hoje {
+    font-size: 12px;
+  }
+
+  .agenda__resumo-extra {
+    display: none;
+  }
+
+  .horario {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'faixa faixa acao'
+      'badge info acao';
+    column-gap: 10px;
+    row-gap: 2px;
+    padding: 10px 6px 10px 14px;
+  }
+
+  .horario__faixa {
+    grid-area: faixa;
+  }
+
+  .horario .badge {
+    grid-area: badge;
+  }
+
+  .horario__info {
+    grid-area: info;
+    font-size: 15px;
+  }
+
+  .horario__acao {
+    grid-area: acao;
+  }
+
+  .horario--encerrado {
+    grid-template-areas: 'faixa info';
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .horario--encerrado .horario__info {
+    grid-area: info;
+    grid-column: auto;
+    text-align: right;
+    padding-right: 8px;
+  }
+
+  /* Modal vira "bottom sheet" */
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .modal[open] {
+    animation: subir 0.2s ease-out;
+  }
+
+  @keyframes subir {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  .modal__caixa {
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .modal__acoes .botao {
+    flex: 1;
+  }
+
+  /* Reservas viram cards */
+  .busca {
+    width: 100%;
+  }
+
+  .tabela {
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    display: grid;
+    gap: 10px;
+  }
+
+  .tabela__cabecalho {
+    display: none;
+  }
+
+  .reserva {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'data hora'
+      'nome nome'
+      'apto acoes';
+    gap: 4px 12px;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: var(--raio-cartao);
+    background: var(--branco);
+    box-shadow: var(--sombra);
+  }
+
+  .reserva__data {
+    grid-area: data;
+  }
+
+  .reserva__hora {
+    grid-area: hora;
+  }
+
+  .reserva__nome {
+    grid-area: nome;
+  }
+
+  .reserva__apto {
+    grid-area: apto;
+  }
+
+  .reserva__acoes {
+    grid-area: acoes;
+  }
+
+  .tabela__vazia {
+    border: 0;
+    border-radius: var(--raio-cartao);
+    background: var(--branco);
+  }
+}
+
+.marca__nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 420px) {
+  .marca {
+    font-size: 14px;
+  }
+
+  .menu__link {
+    padding: 0 8px;
+    font-size: 14px;
+  }
+
+  .menu__link .icone {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .marca__logo {
+    display: none;
+  }
+
+  .resumo--verde,
+  .campos-lado {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- PIN, lembrar dados e WhatsApp ---------- */
+.aviso__conteudo {
+  flex: 1;
+  min-width: 0;
+}
+
+.aviso--sucesso .aviso__conteudo {
+  font-weight: 500;
+}
+
+.botao--whatsapp {
+  display: flex;
+  width: fit-content;
+  min-height: 40px;
+  margin-top: 10px;
+  padding: 0 14px;
+  background: var(--branco);
+  border-color: var(--verde-borda);
+  color: var(--verde-escuro);
+}
+
+.botao--whatsapp:hover {
+  background: var(--verde-claro);
+  border-color: var(--verde);
+}
+
+.campo__pin {
+  max-width: 160px;
+  letter-spacing: 0.3em;
+}
+
+.campo__pin::placeholder {
+  letter-spacing: normal;
+}
+
+.campo__ajuda {
+  color: var(--texto-apoio);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.caixa-marcar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.caixa-marcar input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--verde);
+  cursor: pointer;
+}
+
+/* ---------- Reserva em andamento (já começou, ainda não terminou) ---------- */
+.badge--andamento {
+  background: var(--branco);
+  border: 1px solid var(--verde-borda);
+  color: var(--verde-escuro);
+}
+
+.horario--andamento {
+  background: var(--verde-claro);
+  border-color: var(--verde-borda);
+}
+
+.horario--andamento .horario__faixa,
+.horario--andamento .horario__info {
+  color: var(--verde-escuro);
+}
+
+/* ---------- Bloqueios do síndico ---------- */
+.badge--bloqueado {
+  background: var(--texto);
+  color: var(--branco);
+}
+
+.horario--bloqueado {
+  background: repeating-linear-gradient(135deg, #f4f6f5 0 10px, #eceFed 10px 20px);
+  border-color: var(--borda);
+}
+
+.horario--bloqueado .horario__faixa,
+.horario--bloqueado .horario__info {
+  color: #3c4540;
+}
+
+.reserva__prazo {
+  color: var(--texto-apoio);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.rodape {
+  padding-bottom: 32px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.rodape a {
+  color: var(--texto-apoio);
+}
+
+.entrada {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  max-width: 420px;
+  margin: 24px auto 0;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.entrada__formulario {
+  width: 100%;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.sindico {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.subtitulo-tela {
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+.bloqueios {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.bloqueio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.bloqueio div {
+  display: grid;
+  min-width: 0;
+}
+
+@media (max-width: 800px) {
+  .sindico {
+    grid-template-columns: 1fr;
+  }
+}
